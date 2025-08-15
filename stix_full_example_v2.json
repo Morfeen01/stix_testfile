@@ -1,0 +1,429 @@
+{
+  "type": "bundle",
+  "id": "bundle--3bb5c221-1ccb-4b38-bdc6-0ba34ab01a78",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--e674f283-5172-4df5-8da6-dfd238476cf5",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2019-12-01T10:00:00.000Z",
+      "name": "EvilCorp Ltd.",
+      "identity_class": "organization",
+      "sectors": [
+        "technology"
+      ],
+      "roles": [
+        "threat-actor-group"
+      ]
+    },
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--a9637ba4-d18d-4aba-b48f-c794dfc4376d",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "Operator X",
+      "threat_actor_types": [
+        "spy",
+        "criminal"
+      ],
+      "first_seen": "2019-08-10T00:00:00.000Z",
+      "last_seen": "2020-02-29T18:03:58.029Z",
+      "goals": [
+        "Steal R&D data",
+        "Establish persistence"
+      ],
+      "sophistication": "advanced"
+    },
+    {
+      "type": "intrusion-set",
+      "spec_version": "2.1",
+      "id": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "APT X",
+      "aliases": [
+        "Group X"
+      ],
+      "first_seen": "2018-01-01T00:00:00.000Z",
+      "last_seen": "2020-02-29T18:03:58.029Z",
+      "primary_motivation": "privilege-esc"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--162d917e-766f-4611-b5d6-652791454fca",
+      "created": "2014-06-30T09:15:17.182Z",
+      "modified": "2014-06-30T09:15:17.182Z",
+      "name": "x4z9arb backdoor",
+      "description": "Downloads remote files and maintains backdoor access.",
+      "malware_types": [
+        "backdoor",
+        "remote-access-trojan"
+      ],
+      "is_family": false,
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mandiant-attack-lifecycle-model",
+          "phase_name": "establish-foothold"
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--c654daaa-cd9b-4d44-86b6-19a6124c7cf6",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "HTRAN",
+      "tool_types": [
+        "proxy"
+      ],
+      "description": "Proxy tool used to hide C2."
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "C2 node x4z9arb",
+      "infrastructure_types": [
+        "command-and-control"
+      ],
+      "description": "C2 server used by x4z9arb backdoor"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--fbb20360-29ec-4625-bb6f-3e08af704747",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "Spearphishing Attachment",
+      "description": "Delivers malicious attachment via email",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d81f86b9-975b-4c0b-875e-810c5ad45a4f",
+      "created": "2014-06-29T13:49:37.079Z",
+      "modified": "2014-06-29T13:49:37.079Z",
+      "name": "Malicious site hosting downloader",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://x4z9arb.cn/4712/']",
+      "pattern_type": "stix",
+      "valid_from": "2014-06-29T13:49:37.079Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d623f4a1-beac-44a3-a6a1-c3fa2b4010b4",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2019-12-01T10:00:00.000Z",
+      "name": "x4z9arb domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'x4z9arb.cn']",
+      "pattern_type": "stix",
+      "valid_from": "2019-12-01T10:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6772585d-799e-453b-ad46-6b13a44d5258",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2019-12-01T10:00:00.000Z",
+      "name": "x4z9arb payload hash",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '0ad3ffb2a4d3a5c2b5a9d8f8d9b4f6d2f4d3b9c6e8d1a2b3c4d5e6f7a8b9c0d']",
+      "pattern_type": "stix",
+      "valid_from": "2019-12-01T10:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--25e9285f-d42f-47a2-9128-9b9f7dc46192",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2019-12-01T10:00:00.000Z",
+      "name": "C2 IP",
+      "indicator_types": [
+        "anomalous-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '203.0.113.50']",
+      "pattern_type": "stix",
+      "valid_from": "2019-12-01T10:00:00.000Z"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "APT X campaign using x4z9arb",
+      "published": "2020-02-29T18:03:58.029Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "identity--e674f283-5172-4df5-8da6-dfd238476cf5",
+        "threat-actor--a9637ba4-d18d-4aba-b48f-c794dfc4376d",
+        "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92",
+        "malware--162d917e-766f-4611-b5d6-652791454fca",
+        "tool--c654daaa-cd9b-4d44-86b6-19a6124c7cf6",
+        "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8",
+        "attack-pattern--fbb20360-29ec-4625-bb6f-3e08af704747",
+        "indicator--d81f86b9-975b-4c0b-875e-810c5ad45a4f",
+        "indicator--d623f4a1-beac-44a3-a6a1-c3fa2b4010b4",
+        "indicator--6772585d-799e-453b-ad46-6b13a44d5258",
+        "indicator--25e9285f-d42f-47a2-9128-9b9f7dc46192",
+        "campaign--4c57c7c4-6489-49fc-b778-60a2bc22e9e7",
+        "relationship--04b58b32-21b9-435f-8829-b881db5f4d13",
+        "relationship--adf299ef-0841-40dc-a9e9-b3833aa83308",
+        "relationship--4f6c47f5-54c2-4306-8327-e8f9fd6244a2",
+        "relationship--7cce1f14-4afc-49eb-8e91-279e803cd9b4",
+        "relationship--41110ebd-ec01-48a1-ab29-166c23263600",
+        "relationship--e4516420-c7c9-4d6e-9fe5-8782a409613a",
+        "relationship--0aff547e-5156-4029-b27b-de11ab0dbb51",
+        "relationship--3b3df259-3b52-4bc3-951d-cb511404f253",
+        "relationship--88949c7c-0d57-4fd4-ba59-258ad39b04f6",
+        "relationship--711c63ca-b941-45ba-b14f-483b889f8de7",
+        "relationship--fbde518f-072b-4fa1-b681-114712edf8b6",
+        "relationship--5e6afff9-2848-4318-bdfc-5f21f139535e"
+      ]
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--4c57c7c4-6489-49fc-b778-60a2bc22e9e7",
+      "created": "2019-12-01T10:00:00.000Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "name": "Operation Foothold",
+      "first_seen": "2019-10-01T00:00:00.000Z",
+      "last_seen": "2020-02-29T18:03:58.029Z",
+      "objective": "Initial access and persistence in R&D network"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--04b58b32-21b9-435f-8829-b881db5f4d13",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "attributed-to",
+      "source_ref": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92",
+      "target_ref": "identity--e674f283-5172-4df5-8da6-dfd238476cf5"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--adf299ef-0841-40dc-a9e9-b3833aa83308",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92",
+      "target_ref": "malware--162d917e-766f-4611-b5d6-652791454fca"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4f6c47f5-54c2-4306-8327-e8f9fd6244a2",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92",
+      "target_ref": "tool--c654daaa-cd9b-4d44-86b6-19a6124c7cf6"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7cce1f14-4afc-49eb-8e91-279e803cd9b4",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "controls",
+      "source_ref": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92",
+      "target_ref": "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--41110ebd-ec01-48a1-ab29-166c23263600",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d81f86b9-975b-4c0b-875e-810c5ad45a4f",
+      "target_ref": "malware--162d917e-766f-4611-b5d6-652791454fca"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e4516420-c7c9-4d6e-9fe5-8782a409613a",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d623f4a1-beac-44a3-a6a1-c3fa2b4010b4",
+      "target_ref": "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0aff547e-5156-4029-b27b-de11ab0dbb51",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6772585d-799e-453b-ad46-6b13a44d5258",
+      "target_ref": "malware--162d917e-766f-4611-b5d6-652791454fca"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3b3df259-3b52-4bc3-951d-cb511404f253",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8",
+      "target_ref": "malware--162d917e-766f-4611-b5d6-652791454fca"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--88949c7c-0d57-4fd4-ba59-258ad39b04f6",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--a9637ba4-d18d-4aba-b48f-c794dfc4376d",
+      "target_ref": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--711c63ca-b941-45ba-b14f-483b889f8de7",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "delivers",
+      "source_ref": "attack-pattern--fbb20360-29ec-4625-bb6f-3e08af704747",
+      "target_ref": "malware--162d917e-766f-4611-b5d6-652791454fca"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fbde518f-072b-4fa1-b681-114712edf8b6",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "targets",
+      "source_ref": "campaign--4c57c7c4-6489-49fc-b778-60a2bc22e9e7",
+      "target_ref": "identity--e674f283-5172-4df5-8da6-dfd238476cf5"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5e6afff9-2848-4318-bdfc-5f21f139535e",
+      "created": "2020-02-29T18:03:58.029Z",
+      "modified": "2020-02-29T18:03:58.029Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--4c57c7c4-6489-49fc-b778-60a2bc22e9e7",
+      "target_ref": "attack-pattern--fbb20360-29ec-4625-bb6f-3e08af704747"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fd076ec0-b5c8-4734-8cfc-2955d932eb50",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--25e9285f-d42f-47a2-9128-9b9f7dc46192",
+      "target_ref": "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--06dd21fd-e38c-4241-85b3-e64b918ae534",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "intrusion-set--3e74f9c6-37fd-4237-bbd9-5c33c13a1d92"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5aaeae3d-e750-41a4-858d-ce2ec6593a09",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "malware--162d917e-766f-4611-b5d6-652791454fca"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4a93a19e-e5b2-4e1c-a73a-3e7cc595a0dd",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "infrastructure--4c04ac54-b242-47eb-942a-5c7b349bf6b8"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6d300fa1-b189-49fe-a66f-4c9c69f8131d",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "campaign--4c57c7c4-6489-49fc-b778-60a2bc22e9e7"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--15368294-c3eb-4298-9996-9cdf4f2f8cd6",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "indicator--d81f86b9-975b-4c0b-875e-810c5ad45a4f"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--471d2b66-8a4b-4d91-9568-19433ca39782",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "indicator--d623f4a1-beac-44a3-a6a1-c3fa2b4010b4"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a8372f4e-fdca-4437-97b8-f9efba1c3955",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "indicator--6772585d-799e-453b-ad46-6b13a44d5258"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c5ff75b8-b5ae-4d88-b66a-e23b169f5155",
+      "created": "2025-08-14T00:00:00.000Z",
+      "modified": "2025-08-14T00:00:00.000Z",
+      "relationship_type": "refers-to",
+      "source_ref": "report--6836e3fd-cdb5-4f35-b0e7-38715b4e642f",
+      "target_ref": "indicator--25e9285f-d42f-47a2-9128-9b9f7dc46192"
+    }
+  ]
+}
